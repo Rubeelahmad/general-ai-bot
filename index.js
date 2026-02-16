@@ -6,6 +6,9 @@ const OpenAI = require('openai');
 const app = express();
 const port = process.env.PORT || 3000;
 
+// Constants
+const ONE_HOUR_MS = 3600000; // Milliseconds in one hour
+
 // Middleware to parse incoming requests
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
@@ -55,6 +58,8 @@ app.post('/webhook', async (req, res) => {
     }
 
     // Get AI response from OpenAI
+    // Note: Using 'gpt-3.5-turbo' which points to the latest stable version.
+    // For production, consider pinning to a specific version like 'gpt-3.5-turbo-0125'
     const completion = await openai.chat.completions.create({
       model: process.env.OPENAI_MODEL || 'gpt-3.5-turbo',
       messages: [
@@ -121,14 +126,14 @@ app.get('/', (req, res) => {
 
 // Clear old conversations periodically (every hour)
 setInterval(() => {
-  const oneHourAgo = Date.now() - 3600000;
+  const oneHourAgo = Date.now() - ONE_HOUR_MS;
   for (const [key, value] of conversations.entries()) {
     if (isConversationExpired(value, oneHourAgo)) {
       conversations.delete(key);
       console.log(`Cleared conversation for ${key}`);
     }
   }
-}, 3600000);
+}, ONE_HOUR_MS);
 
 // Start server
 app.listen(port, () => {

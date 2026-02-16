@@ -110,12 +110,20 @@ app.get('/', (req, res) => {
   });
 });
 
+// Helper function to check if a conversation has expired
+function isConversationExpired(conversation, expiryTime) {
+  if (conversation.length === 0) {
+    return true;
+  }
+  const lastMessage = conversation[conversation.length - 1];
+  return !lastMessage.timestamp || lastMessage.timestamp < expiryTime;
+}
+
 // Clear old conversations periodically (every hour)
 setInterval(() => {
   const oneHourAgo = Date.now() - 3600000;
   for (const [key, value] of conversations.entries()) {
-    // Delete conversation if empty or last message is older than one hour
-    if (value.length === 0 || !value[value.length - 1].timestamp || value[value.length - 1].timestamp < oneHourAgo) {
+    if (isConversationExpired(value, oneHourAgo)) {
       conversations.delete(key);
       console.log(`Cleared conversation for ${key}`);
     }

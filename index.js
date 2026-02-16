@@ -19,6 +19,15 @@ const openai = new OpenAI({
 // In production, use Redis or a database
 const conversations = new Map();
 
+// Helper function to check if a conversation has expired
+function isConversationExpired(conversation, expiryTime) {
+  if (conversation.length === 0) {
+    return true;
+  }
+  const lastMessage = conversation[conversation.length - 1];
+  return !lastMessage.timestamp || lastMessage.timestamp < expiryTime;
+}
+
 // Twilio webhook endpoint for incoming WhatsApp messages
 app.post('/webhook', async (req, res) => {
   try {
@@ -109,15 +118,6 @@ app.get('/', (req, res) => {
     },
   });
 });
-
-// Helper function to check if a conversation has expired
-function isConversationExpired(conversation, expiryTime) {
-  if (conversation.length === 0) {
-    return true;
-  }
-  const lastMessage = conversation[conversation.length - 1];
-  return !lastMessage.timestamp || lastMessage.timestamp < expiryTime;
-}
 
 // Clear old conversations periodically (every hour)
 setInterval(() => {

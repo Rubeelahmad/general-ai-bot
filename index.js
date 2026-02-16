@@ -53,7 +53,8 @@ app.post('/webhook', async (req, res) => {
           role: 'system',
           content: 'You are a helpful AI assistant on WhatsApp. Provide concise, friendly, and accurate responses.',
         },
-        ...history,
+        // Filter out timestamp field as OpenAI only accepts role and content
+        ...history.map(({ role, content }) => ({ role, content })),
       ],
       max_tokens: 500,
       temperature: 0.7,
@@ -113,6 +114,7 @@ app.get('/', (req, res) => {
 setInterval(() => {
   const oneHourAgo = Date.now() - 3600000;
   for (const [key, value] of conversations.entries()) {
+    // Delete conversation if empty or last message is older than one hour
     if (value.length === 0 || !value[value.length - 1].timestamp || value[value.length - 1].timestamp < oneHourAgo) {
       conversations.delete(key);
       console.log(`Cleared conversation for ${key}`);

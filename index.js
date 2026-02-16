@@ -24,10 +24,12 @@ const conversations = new Map();
 
 // Helper function to check if a conversation has expired
 function isConversationExpired(conversation, expiryTime) {
+  // Empty conversations should not be kept (defensive check, should not occur in practice)
   if (conversation.length === 0) {
     return true;
   }
   const lastMessage = conversation[conversation.length - 1];
+  // Delete if no timestamp (should not occur) or if older than expiry time
   return !lastMessage.timestamp || lastMessage.timestamp < expiryTime;
 }
 

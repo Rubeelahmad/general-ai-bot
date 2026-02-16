@@ -24,7 +24,6 @@ app.post('/webhook', async (req, res) => {
   try {
     const incomingMessage = req.body.Body;
     const from = req.body.From;
-    const messageSid = req.body.MessageSid;
 
     console.log(`Received message from ${from}: ${incomingMessage}`);
 
@@ -38,6 +37,7 @@ app.post('/webhook', async (req, res) => {
     history.push({
       role: 'user',
       content: incomingMessage,
+      timestamp: Date.now(),
     });
 
     // Keep only last 10 messages to manage context window
@@ -65,6 +65,7 @@ app.post('/webhook', async (req, res) => {
     history.push({
       role: 'assistant',
       content: aiResponse,
+      timestamp: Date.now(),
     });
 
     // Send response back via Twilio

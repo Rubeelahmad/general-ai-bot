@@ -1,0 +1,29 @@
+{
+  "name": "general-ai-bot",
+  "version": "1.0.0",
+  "description": "General AI Bot for WhatsApp powered by OpenAI",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rubeelahmad/general-ai-bot.git"
+  },
+  "keywords": ["whatsapp", "ai", "bot", "chatbot", "openai", "twilio"],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Rubeelahmad/general-ai-bot/issues"
+  },
+  "homepage": "https://github.com/Rubeelahmad/general-ai-bot#readme",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "openai": "^6.22.0",
+    "twilio": "^5.12.1"
+  }
+}
